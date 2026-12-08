@@ -1,17 +1,20 @@
 # Karyz
 
-Долговая тетрадь для владельца небольшого магазина или киоска. Продавец открывает карточку покупателя, записывает покупку в долг или принимает оплату. Остаток и история операций видны на одном экране.
+Karyz is a mobile credit ledger for small shops in Kyrgyzstan. At the counter, a shopkeeper needs both the amount a customer owes and the entries behind it.
 
-## Одна покупка, одна оплата
+| Event | Change | Outstanding balance |
+| --- | ---: | ---: |
+| Customer takes groceries on credit | +1,200 KGS | 1,200 KGS |
+| Customer makes a partial payment | −450 KGS | 750 KGS |
 
-На примере ниже покупатель взял товаров на **1 200 сом**, а затем вернул **450 сом**. Карточка показывает остаток **750 сом** и обе записи, из которых он сложился. Снимок сделан в приложении с вымышленными данными.
+<img src="images/karyz-account.png" alt="Example account showing 1,200 KGS in purchases, 450 KGS repaid, and 750 KGS outstanding" width="330">
 
-<img src="images/karyz-account.png" alt="Демо-клиент, покупка на 1 200 сом, оплата 450 сом, остаток 750 сом" width="330">
+*English-language preview of the React and Capacitor version using fictional transactions.*
 
-## Реализация
+## How the mobile ledger works
 
-В локальной версии на React, TypeScript и Capacitor записи хранятся на устройстве. Есть поиск по клиентам, история, импорт и экспорт данных. Интерфейс переключается между русским и кыргызским.
+In the Expo implementation, SQLite stores customers and operations separately. Each operation references a customer and records an amount, a type, and a timestamp. The balance query adds credit purchases and subtracts repayments. A customer with no transactions starts at zero. An index on customer ID and creation time supports account history lookups.
 
-Отдельная мобильная реализация использует React Native, Expo Router и SQLite. Экран выше снят в версии на React и Capacitor.
+A separate React and Capacitor version stores records locally and supports customer search, transaction history, and data import and export. The app interfaces support Kyrgyz and Russian.
 
-[К другим проектам](https://github.com/emirlan-0)
+[Back to the portfolio](https://github.com/emirlan-0)
